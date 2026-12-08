@@ -1,0 +1,31 @@
+@api = http://localhost:5212
+
+### Aula 3. Item que existe: 200
+GET {{api}}/api/cardapio/calabresa
+
+### Item que não existe: 404 com a mensagem
+GET {{api}}/api/cardapio/calabreza
+
+### Pedido certo: 200 com o total (95.20)
+POST {{api}}/api/pedidos
+Content-Type: application/json
+
+{ "itens": ["calabresa", "calabresa", "refri"], "cupom": "BYTE10", "ehEntrega": true, "hora": 20 }
+
+### Item que não existe: 400 com a mensagem
+POST {{api}}/api/pedidos
+Content-Type: application/json
+
+{ "itens": ["Calabreza"], "cupom": "", "ehEntrega": false, "hora": 20 }
+
+### Pedido vazio: 400 com a mensagem
+POST {{api}}/api/pedidos
+Content-Type: application/json
+
+{ "itens": [], "cupom": "", "ehEntrega": false, "hora": 20 }
+
+### Sem tratamento: a exceção escapa e a API responde 500
+POST {{api}}/api/pedidos/sem-tratamento
+Content-Type: application/json
+
+{ "itens": ["Calabreza"], "cupom": "", "ehEntrega": false, "hora": 20 }
